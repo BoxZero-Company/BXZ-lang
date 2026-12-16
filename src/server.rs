@@ -1,26 +1,3 @@
-use std::io::{Read, Write};
-use std::net::TcpListener;
-
-pub fn run(port: u16) {
-    let listener = match TcpListener::bind(("127.0.0.1", port)) {
-        Ok(listener) => listener,
-        Err(err) => {
-            eprintln!("[BXZ] server error: {err}");
-            return;
-        }
-    };
-
-    for stream in listener.incoming() {
-        let Ok(mut stream) = stream else { continue };
-        let mut buffer = [0u8; 1024];
-        let _ = stream.read(&mut buffer);
-
-        let body = "BXZ-lang server is running.";
-        let response = format!(
-            "HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
-            body.len(), body
-        );
-
-        let _ = stream.write_all(response.as_bytes());
-    }
-}
+use std::{io::{Read,Write},net::{TcpListener,TcpStream},thread,time::Duration};
+fn respond(mut stream:TcpStream){let _=stream.set_read_timeout(Some(Duration::from_secs(3)));let mut buf=[0u8;2048];let n=match stream.read(&mut buf){Ok(n)=>n,Err(_)=>return};if n==0{return;}let request=String::from_utf8_lossy(&buf[..n]);let first=request.lines().next().unwrap_or("");let (status,body)=if first.starts_with("GET / ")||first.starts_with("GET /health "){("200 OK","BXZ-LANG development server is running.\n")}else if first.starts_with("GET /favicon.ico "){("204 No Content","")}else{("404 Not Found","Not found\n")};let response=format!("HTTP/1.1 {status}\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nCache-Control: no-store\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",body.len());let _=stream.write_all(response.as_bytes());}
+pub fn run(port:u16){let listener=match TcpListener::bind(("127.0.0.1",port)){Ok(x)=>x,Err(e)=>{eprintln!("[BXZ] server error: {e}");return;}};for stream in listener.incoming(){match stream{Ok(s)=>{let _=thread::Builder::new().name("bxz-http".into()).spawn(||respond(s));},Err(e)=>eprintln!("[BXZ] connection error: {e}")}}}

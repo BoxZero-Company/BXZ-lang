@@ -1,4 +1,8 @@
-# BXZ Language v1.2.2.1
+# BXZ Language 1.4.2
+
+## Program structure
+
+A source file contains one or more units. A unit starts with `unit NAME` and ends with `seal`.
 
 ```bxz
 unit hello
@@ -6,13 +10,37 @@ unit hello
 seal
 ```
 
-Variables:
+## Statements
+
+### Variables
 
 ```bxz
 unit variables
-  hold name := "Samyar"
+  hold name := "BoxZero"
+  hold release := 1.4
   emit << name
+  emit << release
 seal
 ```
 
-The `unit`, `hold`, `emit`, and `seal` surface is intentionally BXZ-specific.
+`hold` accepts a string literal, numeric literal, or a previously defined variable. Variables are local to the current unit and are case-sensitive.
+
+### Output
+
+`emit << VALUE` prints a string, number, or variable value followed by a newline.
+
+## Comments
+
+A `#` character begins a comment that continues to the end of the line.
+
+## Strings
+
+Strings use double quotes. Supported escapes are `\\n`, `\\r`, `\\t`, `\\"`, and `\\\\`.
+
+## Diagnostics
+
+Lexer and parser diagnostics include line and column positions. Runtime diagnostics identify the line containing an invalid variable reference.
+
+## Current language limits
+
+Version 1.4.2 is an interpreter foundation. It does not yet implement arithmetic expressions, functions, imports, conditionals, loops, classes, or a bytecode/ native compiler backend.

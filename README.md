@@ -1,110 +1,101 @@
-# ⚡ BXZ-LANG
+# BXZ-LANG 1.4.2
 
-### A Modern Programming Language by BoxZero
-
-<p align="center">
-  <img src="bxz.png" alt="BXZ-LANG Logo" width="180">
-</p>
+**BXZ-LANG** is a programming language developed by **BoxZero** and implemented in Rust.
 
 <p align="center">
-  <strong>Developed by BoxZero</strong><br>
-  Building Beyond Limits.
+  <img src="bxz.png" alt="BXZ-LANG logo" width="160">
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Developer-BoxZero-9A6BFF?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Core%20Language-Rust-orange?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-181717?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Status-Actively%20Maintained-2EA44F?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Release-Multiple%20Versions-blue?style=for-the-badge">
-</p>
+## Release highlights
 
----
+- Lexer with source-positioned diagnostics.
+- Parser with syntax validation and duplicate-unit detection.
+- Runtime with scoped variables per unit and undefined-variable errors.
+- CLI commands for running and checking `.bxz` programs.
+- Interactive REPL.
+- Local development HTTP server.
+- Automated unit tests.
 
-## 🚀 About
+## Requirements
 
-**BXZ-LANG** is a programming language developed by **BoxZero**, built with Rust and designed to provide a modern and practical programming experience.
+- Rust toolchain (stable)
+- Cargo
 
-With multiple versions already released, BXZ-LANG continues to evolve through improvements to its syntax, runtime, command-line interface, standard library, and development tools.
-
-The project aims to provide developers with a dedicated programming environment while supporting modern software development workflows.
-
-## ✨ Key Features
-
-- **Rust-Powered Core:** Built using Rust.
-- **Custom Syntax:** A dedicated programming language and syntax.
-- **`.bxz` File Extension:** A dedicated format for BXZ-LANG source files.
-- **Command-Line Interface:** Execute programs and manage development workflows.
-- **Interactive Mode:** Interactive command-line experience.
-- **Error Handling:** Structured error reporting and handling.
-- **Standard Library:** Built-in libraries and language functionality.
-- **Web Development:** Components and tools for web-related development.
-- **Cross-Platform Direction:** Windows, Linux, and macOS support.
-- **Developer Tools:** Utilities for working with BXZ-LANG projects.
-
-## 📦 Installation
-
-See the repository's installation instructions and release files for the appropriate version.
-
-## ⚡ Usage
-
-Example commands (depending on the installed release):
+## Build
 
 ```bash
-bxz --help
-bxz --version
-bxz run sample.bxz
+cargo test
+cargo build
+cargo build --release
 ```
 
-## 📁 Project Structure
+The executable is produced by Cargo in `target/debug` or `target/release`.
 
-Explore the repository to find the source code, runtime, standard library, CLI, examples, and development tools.
+## CLI
 
-## 🛠️ Development & Releases
+```bash
+bxz --version
+bxz --help
+bxz run examples/hello.bxz
+bxz check examples/hello.bxz
+bxz examples/hello.bxz
+bxz repl
+bxz --server --port 8080
+```
 
-BXZ-LANG has already gone through multiple releases, with ongoing improvements and updates.
+The development server binds to `127.0.0.1` only. It is not intended to be exposed directly to the public internet.
 
-For the latest version, changelog, and downloadable builds, visit:
+## Language quick start
 
-[GitHub Releases](https://github.com/BoxZero-Company/BXZ-lang/releases)
+```bxz
+unit hello
+  emit << "Hello from BXZ-LANG 1.4.2!"
+seal
+```
 
-## 🗺️ Future Development
+Variables:
 
-- Further language improvements
-- Runtime optimization
-- Expanded standard library
-- Better debugging tools
-- Improved developer experience
-- Additional integrations
+```bxz
+unit profile
+  hold name := "BoxZero"
+  hold version := "1.4.2"
+  emit << name
+  emit << version
+seal
+```
 
-## 🤝 Contributing
+### Syntax reference
 
-Contributions, suggestions, and bug reports are welcome.
+- `unit NAME` starts a program unit.
+- `hold NAME := VALUE` assigns a string, number, or existing variable to a variable.
+- `emit << VALUE` writes a value to standard output.
+- `seal` closes the current unit.
+- `#` starts a line comment.
+- Strings support `\\n`, `\\r`, `\\t`, `\\"`, and `\\\\`.
 
-1. Fork the repository.
-2. Create a new branch.
-3. Make your changes.
-4. Submit a Pull Request.
+Each statement must occupy its own line. Variable names are case-sensitive. Each unit has its own variable scope.
 
-## 🐛 Issues
+## Project structure
 
-[Report a Bug or Request a Feature](https://github.com/BoxZero-Company/BXZ-lang/issues)
+```text
+src/
+  cli.rs       Command-line interface and REPL
+  lexer.rs     Tokenizer and lexical diagnostics
+  parser.rs    Syntax parser and AST
+  runtime.rs   Program validation and execution
+  server.rs    Local development server
+docs/          Language and CLI documentation
+examples/      Example BXZ programs
+tests/         Smoke-test source files
+assets/        Application and source-file artwork
+```
 
-## 🌐 Links
+## Security notes
 
-- **Website:** https://boxzero.ir
-- **GitHub Organization:** https://github.com/BoxZero-Company
-- **Repository:** https://github.com/BoxZero-Company/BXZ-lang
-- **Releases:** https://github.com/BoxZero-Company/BXZ-lang/releases
+- The executable does not modify the Windows registry at startup.
+- The development server listens on localhost.
+- Do not use the development server as a production web server.
 
-## 📜 License
+## License
 
-See the [LICENSE](LICENSE) file for licensing information.
-
----
-
-<p align="center">
-  <strong>BXZ-LANG</strong><br>
-  Built with Rust. Developed by BoxZero.<br>
-  <em>Building Beyond Limits.</em>
-</p>
+See `License`.

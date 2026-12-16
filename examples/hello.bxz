@@ -1,3 +1,3 @@
 unit hello
-  emit << "Hello from BXZ!"
+  emit << "Hello from BXZ-LANG 1.4.2!"
 seal
